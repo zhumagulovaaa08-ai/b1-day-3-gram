@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English with Mixlass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+        .text-orange-500 {
+            color: #f97316;
+        }
+        .bg-orange-500 {
+            background-color: #f97316;
+        }
+        .border-orange-500 {
+            border-color: #f97316;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        .check-btn {
+            background-color: #f97316;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .reset-btn {
+            background-color: #f7f7f7;
+            border: 2px solid #f97316;
+            color: #f97316;
+        }
+        input[type="text"] {
+            border-bottom: 2px solid #ccc;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            border-color: #f97316;
+        }
+        .feedback {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            font-style: italic;
+            display: block;
+        }
+        .correct {
+            color: #10b981;
+        }
+        .incorrect {
+            color: #ef4444;
+        }
+        .draggable {
+            cursor: grab;
+            user-select: none;
+            background-color: #e5e7eb;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+        }
+        .droppable {
+            min-width: 100px;
+            min-height: 24px;
+            border-bottom: 2px solid #ccc;
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen items-center p-6">
+
+    <div class="w-full max-w-4xl mx-auto text-center mb-10">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-orange-500">English with Mixlass</h1>
+        <p class="mt-2 text-sm sm:text-base font-medium text-gray-700">LEARN. SHARE. CONNECT</p>
+    </div>
+
+    <div id="quiz-container" class="w-full max-w-4xl mx-auto bg-white shadow-xl rounded-2xl p-6 sm:p-10 mb-8">
+        <!-- Задание 1 -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-4 text-gray-800">
+                <span class="text-orange-500">1</span> Complete the sentences with the -ing or to + infinitive form of the verbs in the box.
+            </h2>
+            <div class="bg-gray-100 p-4 rounded-lg mb-6 text-center font-bold text-gray-700">
+                <span>drink</span> | <span>finish</span> | <span>go</span> | <span>have</span> | <span>live</span> | <span>play</span> | <span>read</span> | <span>repair</span> | <span>swim</span> | <span>visit</span>
+            </div>
+
+            <div class="text-gray-800">
+                <div class="mb-4">
+                    1. The mechanic helped <input type="text" id="q1" class="w-40 text-center border-b-2 outline-none"/> my car.
+                    <div id="feedback-q1" class="feedback"></div>
+                </div>
+                <div class="mb-4">
+                    2. I need <input type="text" id="q2" class="w-40 text-center border-b-2 outline-none"/> a meeting with my financial consultant.
+                    <div id="feedback-q2" class="feedback"></div>
+                </div>
+                <div class="mb-4">
+                    3. Would you like <input type="text" id="q3" class="w-40 text-center border-b-2 outline-none"/> out for dinner tonight?
+                    <div id="feedback-q3" class="feedback"></div>
+                </div>
+                <div class="mb-4">
+                    4. I can't imagine <input type="text" id="q4" class="w-40 text-center border-b-2 outline-none"/> in that house – it's so small!
+                    <div id="feedback-q4" class="feedback"></div>
+                </div>
+                <div class="mb-4">
+                    5. I don't like <input type="text" id="q5" class="w-40 text-center border-b-2 outline-none"/> water from a bottle.
+                    <div id="feedback-q5" class="feedback"></div>
+                </div>
+                <div class="mb-4">
+                    6. They decided <input type="text" id="q6" class="w-40 text-center border-b-2 outline-none"/> football this morning.
+                    <div id="feedback-q6" class="feedback"></div>
+                </div>
+                <div class="mb-4">
+                    7. Do you enjoy <input type="text" id="q7" class="w-40 text-center border-b-2 outline-none"/> in the sea?
+                    <div id="feedback-q7" class="feedback"></div>
+                </div>
+                <div class="mb-4">
+                    8. I hope <input type="text" id="q8" class="w-40 text-center border-b-2 outline-none"/> my degree this year.
+                    <div id="feedback-q8" class="feedback"></div>
+                </div>
+                <div class="mb-4">
+                    9. I love <input type="text" id="q9" class="w-40 text-center border-b-2 outline-none"/> books about adventures.
+                    <div id="feedback-q9" class="feedback"></div>
+                </div>
+                <div class="mb-4">
+                    10. They want <input type="text" id="q10" class="w-40 text-center border-b-2 outline-none"/> the monuments tomorrow.
+                    <div id="feedback-q10" class="feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Задание 2 -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-4 text-gray-800">
+                <span class="text-orange-500">2</span> Complete the text with the correct -ing or to infinitive form of the verbs in brackets.
+            </h2>
+            <div class="bg-gray-100 p-4 rounded-lg shadow-md mb-6">
+                <h3 class="font-bold text-center text-lg text-gray-800">Helping me choose</h3>
+                <p class="text-gray-700 text-justify mt-4 leading-relaxed">
+                    When I was ten, I wanted <span class="answer-input-container">1.
+                        <input type="text" id="q11" class="w-24 text-center border-b-2 outline-none p-1 transition" placeholder="..."/>
+                        <div id="feedback-q11" class="feedback"></div>
+                    </span> (be) a pilot.
+                    I hoped <span class="answer-input-container">2.
+                        <input type="text" id="q12" class="w-24 text-center border-b-2 outline-none p-1 transition" placeholder="..."/>
+                        <div id="feedback-q12" class="feedback"></div>
+                    </span> (fly) all over the world. But when
+                    I turned eleven, everything changed because I
+                    met Mrs Jones, a teacher at my secondary school.
+                    She was the best! I enjoyed <span class="answer-input-container">3.
+                        <input type="text" id="q13" class="w-24 text-center border-b-2 outline-none p-1 transition" placeholder="..."/>
+                        <div id="feedback-q13" class="feedback"></div>
+                    </span> (learn) with
+                    Mrs Jones because everything we did was fun.
+                    Before <span class="answer-input-container">4.
+                        <input type="text" id="q14" class="w-24 text-center border-b-2 outline-none p-1 transition" placeholder="..."/>
+                        <div id="feedback-q14" class="feedback"></div>
+                    </span> (attend) her class, I hated science,
+                    but I stopped <span class="answer-input-container">5.
+                        <input type="text" id="q15" class="w-24 text-center border-b-2 outline-none p-1 transition" placeholder="..."/>
+                        <div id="feedback-q15" class="feedback"></div>
+                    </span> (hate) it because of her. We
+                    spent lots of time <span class="answer-input-container">6.
+                        <input type="text" id="q16" class="w-24 text-center border-b-2 outline-none p-1 transition" placeholder="..."/>
+                        <div id="feedback-q16" class="feedback"></div>
+                    </span> (do) fun things. She took
+                    us outside to learn about nature and she also took
+                    us to amazing museums. She seemed <span class="answer-input-container">7.
+                        <input type="text" id="q17" class="w-24 text-center border-b-2 outline-none p-1 transition" placeholder="..."/>
+                        <div id="feedback-q17" class="feedback"></div>
+                    </span> (love) teaching and she was very kind to us. <span class="answer-input-container">8.
+                        <input type="text" id="q18" class="w-24 text-center border-b-2 outline-none p-1 transition" placeholder="..."/>
+                        <div id="feedback-q18" class="feedback"></div>
+                    </span> (learn) became fun. After <span class="answer-input-container">9.
+                        <input type="text" id="q19" class="w-24 text-center border-b-2 outline-none p-1 transition" placeholder="..."/>
+                        <div id="feedback-q19" class="feedback"></div>
+                    </span> (study) with her
+                    for a year, I decided <span class="answer-input-container">10.
+                        <input type="text" id="q20" class="w-24 text-center border-b-2 outline-none p-1 transition" placeholder="..."/>
+                        <div id="feedback-q20" class="feedback"></div>
+                    </span> (become) a teacher
+                    myself. Ten years later, I was standing in front of
+                    my own class!
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-10 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <button id="check-btn" class="btn check-btn">Проверить</button>
+            <button id="reset-btn" class="btn reset-btn">Сбросить</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+            answers: {
+                // Задание 1
+                'q1': { answer: 'to repair', explanation: 'After verbs like "help", we can use the infinitive with or without "to". "Helped to repair" or "helped repair".' },
+                'q2': { answer: 'to have', explanation: 'After "need", we use the "to" infinitive.' },
+                'q3': { answer: 'to go', explanation: 'The phrase "Would you like" is followed by the "to" infinitive.' },
+                'q4': { answer: 'living', explanation: 'After "imagine", we use the "-ing" form.' },
+                'q5': { answer: 'drinking', explanation: 'After "like" (used to express general preference), we can use "-ing" or "to" infinitive. However, "drinking" fits the context better here.' },
+                'q6': { answer: 'to play', explanation: 'After "decide", we use the "to" infinitive.' },
+                'q7': { answer: 'swimming', explanation: 'After "enjoy", we use the "-ing" form.' },
+                'q8': { answer: 'to finish', explanation: 'After "hope", we use the "to" infinitive.' },
+                'q9': { answer: 'reading', explanation: 'After "love", we can use the "-ing" form or "to" infinitive. "-ing" is more common for general enjoyment.' },
+                'q10': { answer: 'to visit', explanation: 'After "want", we use the "to" infinitive.' },
+
+                // Задание 2
+                'q11': { answer: 'to be', explanation: 'After "want", we use the "to" infinitive.' },
+                'q12': { answer: 'to fly', explanation: 'After "hope", we use the "to" infinitive.' },
+                'q13': { answer: 'learning', explanation: 'After "enjoy", we use the "-ing" form.' },
+                'q14': { answer: 'attending', explanation: 'After a preposition like "before", we use the "-ing" form.' },
+                'q15': { answer: 'hating', explanation: 'After "stop", we use "-ing" when the action is no longer happening.' },
+                'q16': { answer: 'doing', explanation: 'The verb "spend" is followed by the "-ing" form.' },
+                'q17': { answer: 'to love', explanation: 'After "seem", we use the "to" infinitive.' },
+                'q18': { answer: 'learning', explanation: 'The subject of a sentence can be a verb in the "-ing" form.' },
+                'q19': { answer: 'studying', explanation: 'After a preposition like "after", we use the "-ing" form.' },
+                'q20': { answer: 'to become', explanation: 'After "decide", we use the "to" infinitive.' }
+            }
+        };
+
+        const quizContainer = document.getElementById('quiz-container');
+        const checkButton = document.getElementById('check-btn');
+        const resetButton = document.getElementById('reset-btn');
+
+        const normalizeString = (str) => {
+            if (!str) return '';
+            return str.toLowerCase().replace(/['.,?!]/g, '').replace(/\s+/g, ' ').trim();
+        };
+
+        const checkAnswers = () => {
+            let allCorrect = true;
+            for (const id in quizData.answers) {
+                const input = document.getElementById(id);
+                const feedbackDiv = input.nextElementSibling;
+                if (!input) continue;
+
+                const isCorrect = normalizeString(input.value) === normalizeString(quizData.answers[id].answer);
+
+                if (isCorrect) {
+                    if (feedbackDiv) {
+                        feedbackDiv.textContent = 'Правильно!';
+                        feedbackDiv.className = 'feedback correct';
+                    }
+                    input.classList.add('border-green-500');
+                    input.classList.remove('border-red-500');
+                } else {
+                    if (feedbackDiv) {
+                        feedbackDiv.textContent = `Неверно. Правильный ответ: "${quizData.answers[id].answer}". Объяснение: ${quizData.answers[id].explanation}`;
+                        feedbackDiv.className = 'feedback incorrect';
+                    }
+                    input.classList.add('border-red-500');
+                    input.classList.remove('border-green-500');
+                    allCorrect = false;
+                }
+            }
+
+            if (allCorrect) {
+                alert('Поздравляю! Вы правильно выполнили все задания.');
+            }
+        };
+
+        const resetQuiz = () => {
+            const feedbackElements = quizContainer.querySelectorAll('.feedback');
+            feedbackElements.forEach(el => {
+                el.textContent = '';
+                el.className = 'feedback';
+            });
+            const inputs = quizContainer.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.value = '';
+                input.classList.remove('border-green-500', 'border-red-500');
+            });
+        };
+
+        checkButton.addEventListener('click', checkAnswers);
+        resetButton.addEventListener('click', resetQuiz);
+    </script>
+</body>
+</html>
